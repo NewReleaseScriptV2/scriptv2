@@ -1,0 +1,81 @@
+-- FULL SCREEN LOADING SCREEN (3 Minutes)
+-- GitHub Ready Version
+
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Parent = player:WaitForChild("PlayerGui")
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+
+-- Background Cover
+local cover = Instance.new("Frame", gui)
+cover.Size = UDim2.new(1,0,1,0)
+cover.BackgroundColor3 = Color3.fromRGB(15,15,15)
+cover.BorderSizePixel = 0
+
+-- Loading Box
+local box = Instance.new("Frame", cover)
+box.AnchorPoint = Vector2.new(0.5,0.5)
+box.Position = UDim2.new(0.5,0,0.5,0)
+box.Size = UDim2.new(0,360,0,160)
+box.BackgroundColor3 = Color3.fromRGB(30,30,30)
+box.BorderSizePixel = 0
+box.BackgroundTransparency = 0.1
+box.ClipsDescendants = true
+
+local round = Instance.new("UICorner", box)
+round.CornerRadius = UDim.new(0,20)
+
+-- Title Text
+local title = Instance.new("TextLabel", box)
+title.Size = UDim2.new(1,0,0.4,0)
+title.BackgroundTransparency = 1
+title.Text = "Loading..."
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(255,255,255)
+
+-- Countdown Text
+local timer = Instance.new("TextLabel", box)
+timer.Size = UDim2.new(1,0,0.4,0)
+timer.Position = UDim2.new(0,0,0.45,0)
+timer.BackgroundTransparency = 1
+timer.Font = Enum.Font.Gotham
+timer.TextScaled = true
+timer.TextColor3 = Color3.fromRGB(200,200,200)
+timer.Text = "180 seconds remaining..."
+
+-- Progress Bar Background
+local barBG = Instance.new("Frame", box)
+barBG.Size = UDim2.new(0.85,0,0.12,0)
+barBG.Position = UDim2.new(0.075,0,0.82,0)
+barBG.BackgroundColor3 = Color3.fromRGB(50,50,50)
+barBG.BorderSizePixel = 0
+Instance.new("UICorner", barBG).CornerRadius = UDim.new(1,0)
+
+-- Progress Fill
+local bar = Instance.new("Frame", barBG)
+bar.Size = UDim2.new(0,0,1,0)
+bar.BackgroundColor3 = Color3.fromRGB(0,170,255)
+bar.BorderSizePixel = 0
+Instance.new("UICorner", bar).CornerRadius = UDim.new(1,0)
+
+-- Countdown Loop (3 minutes)
+for i = 180, 0, -1 do
+	timer.Text = i.." seconds remaining..."
+	bar:TweenSize(UDim2.new((180-i)/180,0,1,0), "Out", "Quad", 0.5, true)
+	wait(1)
+end
+
+-- Fade Out
+for i = 1, 20 do
+	cover.BackgroundTransparency = i/20
+	box.BackgroundTransparency = i/20
+	title.TextTransparency = i/20
+	timer.TextTransparency = i/20
+	barBG.BackgroundTransparency = i/20
+	bar.BackgroundTransparency = i/20
+	wait(0.05)
+end
+
+gui:Destroy()
